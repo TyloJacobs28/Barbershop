@@ -1,1 +1,67 @@
+import React from 'react'
+import heroimg from './assets/images/heroimg'
+import { FaLocationDot } from 'react-icons/fa6'
+import { MdOutlinePhoneAndriod } from 'react-icons/md'
+import { FaHeadphones } from 'react-icons/fa6'
+import { MdEmail } from 'react-icons/md'
+import sissor from '../assets/images/sissors'
+import menshair from '../assets/images/menshair'
+import trimmer from '../assets/images/trimmer'
+import womanhair from '../assets/images/womanhair'
+import AOS from 'aos';
+import 'aos/dist/aos.css'
+
+const Hero = () => {
+
+    useEffect(() => {
+        AOS.init({
+            offset: 200,
+            duration: 800,
+            easing: 'ease-in-sine',
+            delay: 100,
+        });
+
+    }, [])
+
+
+    return (
+
+        <section id='hero' className='w-full md:px-[120px] px-10 flex flex-col md:flex:row justify-center items-center gap-20' >
+            <div id='contect-box' className='Flex flex-col justify-center items-start gap-10'>
+                <h1 data-aos='zoom-in' className='text-2xl text-black font-semibold'>  Chomi Cutz</h1>
+                <h1 data-aos="zoom-in" className='text- 6xl text-black font-bold'>Barbershop<br></br> In Boksburg<br></br> Johannesburg</h1>
+                <div data-aos="slide-up" id='icon-list' className='flex flex-col justify-center items-start gap-6'>
+                    <div id='icon-box' className='flex justify-center items-center gap-3' >
+                        <FaLocationDot className='text-black size-6' />
+                        <h1 className='text-xl text-gray-800 font-semibold'>Enter your address here </h1>
+                    </div>
+
+                    <div id='icon-box' className='flex justify-center items-center gap-3' >
+                        <MdOutlinePhoneAndriod className='text-black size-6' />
+                        <h1 className='text-xl text-gray-800 font-semibold'>Enter your Number here </h1>
+                    </div>
+
+                    <div id='icon-box' className='flex justify-center items-center gap-3' >
+                        <MdEmail className='text-black size-6' />
+                        <h1 className='text-xl text-gray-800 font-semibold'>Enter your Email here </h1>
+                    </div>
+
+                    <div id='icon-box' className='flex justify-center items-center gap-3' >
+                        <FaHeadphones className='text-black size-6' />
+                        <h1 className='text-xl text-gray-800 font-semibold'>customer email address </h1>
+                    </div>
+                </div>
+
+                <button data-aos="zoom-in" className='px-10 py-4 rounded-xl border-2 border-black text-black font-semibold text-lg hover:bg-black hover:text-white'>BOOK ONLINE</button>
+            </div>
+            <div data-aos="zoom=in" id='image-box' className='md:w-[50%] w-full'>
+                <img src={heroimg} alt="" className='rounded-xl w-full md:h-700px] h-[500px]' />
+            </div>
+        </section>
+
+
+    )
+
+}
+
 
